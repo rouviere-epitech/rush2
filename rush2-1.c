@@ -7,12 +7,20 @@
 #include <stdio.h>
 #include <unistd.h>
 #include "my.h"
+int print_error(int ac)
+{
+    if (ac < 3) {
+        return 84;
+    } else
+        return 0;
+}
 
-int severales_occurences(char *str, char *av)
+int severales_occurences(char *str, char *av, int ac)
 {
     int compteur = 0;
     char m;
 
+    print_error(ac);
     if (av[0] >= 65 && av[0] <= 90)
         m = av[0] + 32;
     if (av[0] >= 97 && av[0] <= 122)
@@ -24,15 +32,31 @@ int severales_occurences(char *str, char *av)
     return compteur;
 }
 
+int frequencies(char *str, int res)
+{
+    int percents = ((res * 10000) / my_strlen(str));
+
+    my_put_nbr(percents / 100);
+    my_putchar('.');
+    my_put_nbr(percents % 100);
+    return percents;
+}
+
 int occurences(int ac, char *str, char **av)
 {
     int i = 2;
+    int res;
 
     while (i < ac) {
-        severales_occurences(str, av[i]);
+        res = severales_occurences(str, av[i], ac);
         my_putstr(av[i]);
         my_putchar(':');
-        my_put_nbr(severales_occurences(str, av[i]));
+        my_put_nbr(res);
+        my_putchar(' ');
+        my_putchar('(');
+        frequencies(str, res);
+        my_putchar('%');
+        my_putchar(')');
         my_putchar('\n');
         i++;
     }
