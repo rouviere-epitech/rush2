@@ -1,0 +1,70 @@
+/*
+** EPITECH PROJECT, 2025
+** rush2.c
+** File description:
+** Displays the language of the text.
+*/
+#include <stdio.h>
+#include <unistd.h>
+#include "my.h"
+static int print_error(int ac)
+{
+    if (ac < 3) {
+        return 84;
+    } else
+        return 0;
+}
+
+static int severales_occurences(char *str, char *av, int ac)
+{
+    int compteur = 0;
+    char m;
+
+    print_error(ac);
+    if (av[0] >= 65 && av[0] <= 90)
+        m = av[0] + 32;
+    if (av[0] >= 97 && av[0] <= 122)
+        m = av[0] - 32;
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] == av[0] || str[i] == m)
+            compteur++;
+    }
+    return compteur;
+}
+
+static int frequencies(char *str, int res)
+{
+    int percents = ((res * 10000) / my_strlen(str));
+
+    my_put_nbr(percents / 100);
+    my_putchar('.');
+    my_put_nbr(percents % 100);
+    return percents;
+}
+
+int occurences(int ac, char *str, char **av)
+{
+    int i = 2;
+    int res;
+
+    while (i < ac) {
+        res = severales_occurences(str, av[i], ac);
+        my_putstr(av[i]);
+        my_putchar(':');
+        my_put_nbr(res);
+        my_putchar(' ');
+        my_putchar('(');
+        frequencies(str, res);
+        my_putchar('%');
+        my_putchar(')');
+        my_putchar('\n');
+        i++;
+    }
+    return 0;
+}
+
+int main(int ac, char **av)
+{
+    occurences(ac, av[1], av);
+    return 0;
+}
