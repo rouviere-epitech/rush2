@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <unistd.h>
 #include "my.h"
+
 static int print_error(int ac)
 {
     if (ac < 3) {
@@ -32,10 +33,41 @@ static int severales_occurences(char *str, char *av, int ac)
     return compteur;
 }
 
-static int frequencies(char *str, int res)
+static char cleaner(char c)
 {
-    int percents = ((res * 10000) / my_strlen(str));
+    if (c >= 65 && c <= 90)
+        return (c + 32);
+    if (c >= 97 && c <= 122)
+        return c;
+    return 0;
+}
 
+static int total_word(char *str)
+{
+    int total_letters = 0;
+
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (cleaner(str[i]) != 0) {
+            total_letters++;
+        }
+    }
+    return total_letters;
+}
+
+static int frequencies(char *str, int res, int i)
+{
+    int temp = total_word(str);
+    int percents;
+
+    if (res == 0) {
+        my_putchar('0');
+        my_putchar('.');
+        my_putchar('0');
+        my_putchar('0');
+        return percents;
+    } else {
+        percents = ((res * 10000) / temp);
+    }
     my_put_nbr(percents / 100);
     my_putchar('.');
     my_put_nbr(percents % 100);
@@ -54,7 +86,7 @@ int occurences(int ac, char *str, char **av)
         my_put_nbr(res);
         my_putchar(' ');
         my_putchar('(');
-        frequencies(str, res);
+        frequencies(str, res, i);
         my_putchar('%');
         my_putchar(')');
         my_putchar('\n');
