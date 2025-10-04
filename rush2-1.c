@@ -8,28 +8,33 @@
 #include <unistd.h>
 #include "my.h"
 
-int occurences(char *str, char *c)
+int severales_occurences(char *str, char *av)
 {
     int compteur = 0;
     char m;
 
-    if (c[0] >= 65 && c[0] <= 90)
-        m = c[0] + 32;
-    if (c[0] >= 97 && c[0] <= 122)
-        m = c[0] - 32;
+    if (av[0] >= 65 && av[0] <= 90)
+        m = av[0] + 32;
+    if (av[0] >= 97 && av[0] <= 122)
+        m = av[0] - 32;
     for (int i = 0; str[i] != '\0'; i++) {
-        if (str[i] == c[0] || str[i] == m)
+        if (str[i] == av[0] || str[i] == m)
             compteur++;
     }
     return compteur;
 }
 
-int main(int ac, char *av[])
+int occurences(int ac, char *str, char **av)
 {
-    int test = occurences(av[1], av[2]);
+    int i = 2;
 
-    printf("%s", av[2]);
-    printf("%s", ":");
-    printf("%d", test);
+    while (i < ac) {
+        severales_occurences(str, av[i]);
+        my_putstr(av[i]);
+        my_putchar(':');
+        my_put_nbr(severales_occurences(str, av[i]));
+        my_putchar('\n');
+        i++;
+    }
     return 0;
 }
